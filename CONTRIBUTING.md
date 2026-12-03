@@ -26,17 +26,19 @@ Open an issue and include:
 ## Development setup
 
 ```bash
-git clone https://github.com/fathoni-tr/robobartender.git
-cd robobartender
-arduino-cli core install esp32:esp32
+git clone https://github.com/fathoni-tr/robobartender.git bartender   # folder must match the sketch name
+cd bartender
+arduino-cli core install arduino:avr
 arduino-cli lib install "LiquidCrystal I2C" "Adafruit PWM Servo Driver Library"
 ```
 
-Verify it compiles before opening a pull request:
+The target board is the **Arduino Mega 2560**. Verify it compiles before opening a pull request:
 
 ```bash
-arduino-cli compile --fqbn esp32:esp32:esp32 .
+arduino-cli compile --fqbn arduino:avr:mega .
 ```
+
+Bench-test with water and with the pump supply on a switch you can reach. See *Improving the Project* in the [README](README.md#improving-the-project) for the recommended order of changes.
 
 No unit-test framework is used — hardware behavior is verified on a real machine. If your change touches the pour sequence, state in the PR which hardware you ran it on and with what liquid.
 
